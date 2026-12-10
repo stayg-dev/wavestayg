@@ -76,7 +76,7 @@ const pms = createServer(async (req, res) => {
     return;
   }
   if (url.pathname.endsWith('/payments/config')) data = { enabled: true, ready: true, policy_version: 'test-v1', policy_text: '테스트 취소 규정입니다.' };
-  else if (url.pathname.endsWith('/payments/prepare')) data = { order_id: paymentOrder, application_id: applicationId, expires_at: new Date(Date.now() + 900000).toISOString(), status_token: statusToken, fields: { MID: 'fixture00m', Moid: 'Wfixture', Amt: '25000', PayMethod: 'CARD', ReturnURL: `${origin}/api/payments/return/?order=${paymentOrder}&token=${callbackToken}` } };
+  else if (url.pathname.endsWith('/payments/prepare') || url.pathname.endsWith('/resume')) data = { order_id: paymentOrder, application_id: applicationId, expires_at: new Date(Date.now() + 900000).toISOString(), status_token: statusToken, fields: { MID: 'fixture00m', Moid: 'Wfixture', Amt: '25000', PayMethod: 'CARD', ReturnURL: `${origin}/api/payments/return/?order=${paymentOrder}&token=${callbackToken}` } };
   else if (url.pathname.endsWith('/authenticate')) { paymentStatus = 'paid'; data = { order_id: paymentOrder, status_token: statusToken }; }
   else if (url.pathname.endsWith('/status')) { assert.equal(body.token, statusToken); data = { order_id: paymentOrder, application_id: applicationId, status: paymentStatus, amount: 25000, refunded_amount: 0, expires_at: new Date().toISOString(), created_at: new Date().toISOString(), environment: 'test' }; }
   else if (url.pathname.endsWith('/payments/lookup')) data = { order_id: paymentOrder, status_token: statusToken };
@@ -541,7 +541,7 @@ try {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
       failPaymentPrepare = true;
       await page.getByRole('button', { name: '결제', exact: true }).click();
-      await page.getByRole('alert').filter({ hasText: 'PMS 처리에 실패했습니다.' }).waitFor();
+      await page.getByRole('alert').filter({ hasText: '요청 결과를 확인하지 못했습니다.' }).waitFor();
       assert.equal(await page.getByLabel('예약자 이름', { exact: true }).inputValue(), '결제 테스트');
       assert.equal(await page.locator('input[name=payment_terms]').isChecked(), true);
       assert.equal(await page.evaluate(() => sessionStorage.getItem('nicepayLaunches')), null);
@@ -566,7 +566,7 @@ try {
       paymentStatus = 'failed';
       await page.getByRole('button', { name: '상태 새로고침', exact: true }).click();
       await page.getByRole('heading', { name: '결제 미완료 · 예약 취소', exact: true }).waitFor();
-      await page.getByText('해당 예약은 종료되었습니다.', { exact: true }).waitFor();
+      await page.getByText('해당 예약은 종료되었습니다. 다시 예약하려면 객실과 요금을 새로 조회해 주세요.', { exact: true }).waitFor();
       paymentStatus = 'paid';
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
       await page.goto(`${origin}/reservation/lookup/?id=${reservationNumber}`);

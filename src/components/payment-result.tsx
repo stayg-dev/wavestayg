@@ -4,15 +4,27 @@ import Link from "next/link";
 import Image from "next/image";
 import { ReservationFrame, ReservationSteps } from "./general-reservation";
 import styles from "./general-reservation.module.css";
+import { NicepayCheckout } from './nicepay-checkout';
 import {
   paymentRequest,
   paymentStatusLabels,
   type PaymentState,
+  type PreparedPayment,
 } from "@/lib/payments";
 export function PaymentResult({ orderId }: { orderId: string }) {
   const [state, setState] = useState<PaymentState | null>(null),
     [error, setError] = useState("");
   const [reload, setReload] = useState(0);
+  const [checkedAt, setCheckedAt] = useState(0);
+  const [prepared, setPrepared] = useState<PreparedPayment | null>(null);
+  const [resuming, setResuming] = useState(false);
+  async function resume() {
+    if (resuming) return;
+    setResuming(true); setError('');
+    try { setPrepared(await paymentRequest<PreparedPayment>(`${orderId}/resume`, {})); }
+    catch (e) { setError((e as Error).message); setReload(v => v + 1); }
+    finally { setResuming(false); }
+  }
   useEffect(() => {
     let active = true,
       timer: ReturnType<typeof setTimeout> | undefined;
@@ -22,6 +34,7 @@ export function PaymentResult({ orderId }: { orderId: string }) {
         const data = await paymentRequest<PaymentState>(`${orderId}/status`);
         if (!active) return;
         setState(data);
+        setCheckedAt(Date.now());
         setError("");
         if (
           [
@@ -43,6 +56,11 @@ export function PaymentResult({ orderId }: { orderId: string }) {
       clearTimeout(timer);
     };
   }, [orderId, reload]);
+  useEffect(() => {
+    if (state?.status !== 'awaiting_auth') return;
+    const timer = setTimeout(() => setCheckedAt(Date.now()), Math.max(0, Date.parse(state.expires_at) - Date.now()));
+    return () => clearTimeout(timer);
+  }, [state]);
   return (
     <ReservationFrame>
       <ReservationSteps step={4} />
@@ -82,12 +100,14 @@ export function PaymentResult({ orderId }: { orderId: string }) {
             </p>
             {state.status === "paid" ? (
               <p>
-                카드 결제가 완료되어 예약이 접수되었습니다. 호텔에서 확인 후
-                예약 확정 알림톡을 발송합니다. 취소·변경은 프런트에 문의해
+                카드 결제가 완료되어 예약이 접수되었습니다. 신청 후 3시간이 지나면
+                자동 확정되고 확정 알림톡이 발송됩니다. 취소·변경은 프런트에 문의해
                 주세요.
               </p>
             ) : ["failed", "expired", "refunded"].includes(state.status) ? (
-              <p>해당 예약은 종료되었습니다.</p>
+              <p>해당 예약은 종료되었습니다. 다시 예약하려면 객실과 요금을 새로 조회해 주세요.</p>
+            ) : state.status === 'awaiting_auth' ? (
+              <p>결제가 아직 완료되지 않았습니다. 결제 가능 시간 내에 다시 결제할 수 있습니다.</p>
             ) : (
               <p>
                 결제 결과를 확인 중입니다. 중복 결제를 피할 수 있도록 상태 확인
@@ -97,6 +117,13 @@ export function PaymentResult({ orderId }: { orderId: string }) {
             )}
           </>
         )}
+        {state?.status === 'awaiting_auth' && Date.parse(state.expires_at) > checkedAt && (
+          prepared ? <NicepayCheckout prepared={prepared} autoOpen /> :
+          <button type="button" disabled={resuming} onClick={resume}>{resuming ? '결제 준비 중' : '다시 결제하기'}</button>
+        )}
+        {state && (['failed', 'expired', 'refunded'].includes(state.status) ||
+          (state.status === 'awaiting_auth' && Date.parse(state.expires_at) <= checkedAt)) &&
+          <Link href="/reservation/">객실·요금 다시 조회하기</Link>}
         {error && (
           <p className={styles.error} role="alert">
             {error}
