@@ -53,9 +53,10 @@ export async function pms<T>(
   if (!response.ok)
     throw new HttpError(
       response.status >= 500 ? 503 : response.status,
-      response.status < 500 && typeof result?.message === "string"
+      response.status < 500 && typeof result?.message === "string" && !/^(Bad Request|Unauthorized|Forbidden|Conflict|Internal Server Error)( Exception)?$/.test(result.message)
         ? result.message
-        : "PMS 처리에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+        : response.status === 400 ? "입력 내용을 확인해 주세요. 이름, 연락처와 조회 비밀번호를 올바르게 입력해 주세요."
+        : "요청 결과를 확인하지 못했습니다. 잠시 후 다시 시도하거나 예약 조회에서 상태를 확인해 주세요.",
     );
   if (!result || result.code !== 200)
     throw new HttpError(503, "PMS 응답 형식을 확인해 주세요.");

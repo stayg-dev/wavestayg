@@ -529,6 +529,18 @@ export function GeneralReservation({
       !terms
     )
       return;
+    if (!guest.booker_name.trim() || (!sameGuest && !guest.guest_name.trim())) {
+      setError('예약자와 투숙객 이름을 입력해 주세요.'); return;
+    }
+    if (!/^[0-9+() -]{8,30}$/.test(guest.booker_phone)) {
+      setError('예약자 연락처를 올바르게 입력해 주세요.'); return;
+    }
+    if (!sameGuest && !/^[0-9+() -]{8,30}$/.test(guest.phone)) {
+      setError('투숙객 연락처를 올바르게 입력해 주세요.'); return;
+    }
+    if (guest.password.length < 8 || guest.password.length > 72) {
+      setError('조회 비밀번호는 8~72자로 입력해 주세요.'); return;
+    }
     submitting.current = true;
     setBusy(true);
     setError("");
@@ -560,7 +572,7 @@ export function GeneralReservation({
       go(4);
     } catch (e) {
       setError(
-        `${(e as Error).message} 결과가 불분명하면 예약번호 ${requestId.current}로 먼저 조회해 주세요.`,
+        (e as Error).message,
       );
     } finally {
       setBusy(false);
@@ -607,7 +619,7 @@ export function GeneralReservation({
         {row ? (
           <>
             <p className={styles.notice} role="status">
-              예약이 접수되었습니다. 호텔 확인 후 확정 알림톡을 발송합니다.
+              예약이 접수되었습니다. 신청 후 3시간이 지나면 자동 확정되고 확정 알림톡이 발송됩니다.
               예약번호를 보관해 주세요.
             </p>
             <ReservationDetails row={row} />

@@ -30,6 +30,15 @@ async function handle(request: Request, context: Context) {
       if (!token) throw new HttpError(401, '예약 조회에서 신청 번호와 비밀번호를 입력해 주세요.');
       return jsonResponse(await pms(`payments/${path[0]}/status`, 'POST', { token }));
     }
+    if (request.method === 'POST' && path.length === 2 && path[1] === 'resume' && paymentUuid.test(path[0])) {
+      sameOrigin(request);
+      const token = (await cookies()).get(`wave_payment_${path[0]}`)?.value;
+      if (!token) throw new HttpError(401, '예약 조회에서 신청 번호와 비밀번호를 입력해 주세요.');
+      const session = await pms<PaymentSession & Record<string, unknown>>(`payments/${path[0]}/resume`, 'POST', { token });
+      await saveSession(session);
+      const safe = { ...session }; delete (safe as Record<string, unknown>).status_token;
+      return jsonResponse(safe);
+    }
     if (request.method !== 'POST' || path.length !== 1 || !['prepare', 'lookup'].includes(path[0])) throw new HttpError(404, '잘못된 경로입니다.');
     sameOrigin(request);
     const body = await readJson(request, 12000);
