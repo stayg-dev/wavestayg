@@ -58,6 +58,10 @@ const pms = createServer(async (req, res) => {
       : { items: [], total: 0, page: 1 };
   const url = new URL(req.url, "http://127.0.0.1");
   if (url.pathname.endsWith('/admin/owners')) data = { items: [bonusOwner], total: 1, page: 1 };
+  if (url.pathname.endsWith(`/admin/owners/${project}`) && typeof body?.extra_fee_exempt === 'boolean') {
+    bonusOwner.extra_fee_exempt = body.extra_fee_exempt;
+    data = {};
+  }
   if (url.pathname.endsWith(`/admin/owners/${project}/balance`) && body.annual_bonus_nights !== undefined) {
     Object.assign(bonusOwner, { annual_nights: body.annual_nights, annual_bonus_nights: body.annual_bonus_nights, next_year_remaining_nights: 15 + body.annual_bonus_nights });
     data = bonusOwner;
@@ -388,6 +392,36 @@ try {
       await mkdir('design-reference', { recursive: true });
       await reservations.locator('thead').screenshot({ path: 'design-reference/admin-stay-sort.png' });
       await page.getByRole('button', { name: '수분양자 명부', exact: true }).click();
+      const exemption = page.getByRole('checkbox', { name: '1614호 추가비용 면제', exact: true });
+      await exemption.click();
+      await page.getByText('1614호 추가비용 면제를 적용했습니다. 이후 등록하는 예약부터 적용됩니다.', { exact: true }).waitFor();
+      assert.equal(await exemption.isChecked(), true);
+      assert.deepEqual(calls.filter(call => call.url.endsWith(`/admin/owners/${project}`)).at(-1).body, { extra_fee_exempt: true });
+      await page.reload();
+      await page.getByRole('button', { name: '수분양자 명부', exact: true }).click();
+      await exemption.waitFor();
+      assert.equal(await exemption.isChecked(), true);
+      await page.route('**/api/pms/admin/inventory/**', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify([{ name: 'PDO', available: 2 }]) }));
+      await page.route('**/api/pms/admin/owner-quote/**', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ extra_fee_exempt: true, room_amount: 0, upgrade_amount: 0, guest_fee: 0, bedding_fee: 0, total: 0, owned_type: 'DDM' }) }));
+      await page.getByRole('button', { name: '수분양자 수동 예약', exact: true }).click();
+      await page.getByRole('combobox', { name: /예약할 수분양자/ }).selectOption(project);
+      const manual = page.getByRole('region', { name: '수분양자 수동 예약', exact: true });
+      await manual.getByLabel('체크인', { exact: true }).fill('2026-12-20');
+      await manual.getByRole('button', { name: '객실 확인', exact: true }).click();
+      await manual.getByText('추가비용 면제 대상입니다.', { exact: false }).waitFor();
+      await manual.getByLabel('4세 이상', { exact: true }).fill('3');
+      await manual.getByLabel('추가 침구(세트)', { exact: true }).fill('1');
+      await manual.getByRole('button', { name: '요금 확인', exact: true }).click();
+      await manual.getByText('추가비용 면제 적용 ·', { exact: false }).waitFor();
+      assert.match(await manual.getByRole('status').innerText(), /총 0원/);
+      assert.doesNotMatch(await manual.innerText(), /차액의 50%가 추가/);
+      await manual.screenshot({ path: 'design-reference/owner-fee-exemption.png' });
+      await manual.getByRole('button', { name: '닫기', exact: true }).click();
+      await page.unroute('**/api/pms/admin/inventory/**');
+      await page.unroute('**/api/pms/admin/owner-quote/**');
+      await exemption.click();
+      await page.getByText('1614호 추가비용 면제를 해제했습니다. 이후 등록하는 예약부터 적용됩니다.', { exact: true }).waitFor();
+      assert.equal(await exemption.isChecked(), false);
       await page.getByRole('button', { name: '1614호 잔여 박수 수정', exact: true }).click();
       const balanceForm = page.getByRole('form', { name: '1614호 잔여 박수 수정', exact: true });
       await balanceForm.getByLabel('매년 추가 박수 (2027년부터)', { exact: true }).fill('5');
