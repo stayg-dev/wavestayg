@@ -126,6 +126,20 @@ export function WebsiteBookingAdmin() {
       setBusy(false);
     }
   }
+  async function setFeeExemption(owner: Owner, isExempt: boolean) {
+    setBusy(true);
+    setError("");
+    setMessage("");
+    try {
+      await bookingRequest(`admin/owners/${owner.id}`, "POST", { extra_fee_exempt: isExempt });
+      setMessage(`${owner.login_id}호 추가비용 면제를 ${isExempt ? "적용" : "해제"}했습니다. 이후 등록하는 예약부터 적용됩니다.`);
+      refresh();
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
   function refresh() {
     setLoading(true);
     setRevision((n) => n + 1);
@@ -373,6 +387,7 @@ export function WebsiteBookingAdmin() {
                   <th>이름 / 전화</th>
                   <th>타입</th>
                   <th>잔여 박수</th>
+                  <th>추가비용 면제</th>
                   <th>계정 관리</th>
                 </tr>
               </thead>
@@ -395,6 +410,14 @@ export function WebsiteBookingAdmin() {
                         />
                       </td>
                       <td>
+                        <label className="portal-check">
+                          <input type="checkbox" aria-label={`${owner.login_id}호 추가비용 면제`}
+                            checked={owner.extra_fee_exempt === true} disabled={busy}
+                            onChange={(event) => void setFeeExemption(owner, event.target.checked)} />
+                          {owner.extra_fee_exempt ? "면제" : "일반"}
+                        </label>
+                      </td>
+                      <td>
                         <button disabled={busy} onClick={() => reset(owner)}>
                           비밀번호 재발급
                         </button>{" "}
@@ -409,14 +432,14 @@ export function WebsiteBookingAdmin() {
                   ))}
                 {loading && (
                   <tr>
-                    <td colSpan={5} role="status">
+                    <td colSpan={6} role="status">
                       명부를 불러오고 있습니다.
                     </td>
                   </tr>
                 )}
                 {!loading && owners?.items.length === 0 && (
                   <tr>
-                    <td colSpan={5}>등록된 수분양자가 없습니다.</td>
+                    <td colSpan={6}>등록된 수분양자가 없습니다.</td>
                   </tr>
                 )}
               </tbody>

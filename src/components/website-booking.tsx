@@ -9,6 +9,7 @@ import { bookingToday, firstOwnerCheckIn, ownerCheckInAllowed, shiftBookingDate 
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 
 export type BookingQuote = {
+  extra_fee_exempt?: boolean;
   pricing_revision?: string | null;
   room_amount: number;
   upgrade_amount: number;
@@ -46,6 +47,7 @@ export type Application = {
   allocation?: { year: number; annual: number; carry: number; additional_years?: { year: number; annual: number; carry: number }[] } | null;
 };
 export type Owner = {
+  extra_fee_exempt?: boolean;
   id: string;
   login_id: string;
   name: string;
@@ -434,13 +436,15 @@ export function BookingApplicationForm({
                   </label>
                 )}
               </div>
-              {owner && type !== owner.room_type_name && (
+              {owner && !owner.extra_fee_exempt && type !== owner.room_type_name && (
                 <p>
                   보유 타입: {roomTypeLabel(owner.room_type_name)}. 상위 타입은 판매가
                   차액의 50%가 추가되며 현장에서 정산합니다.
                 </p>
               )}
-              {owner && <ServiceRateGuide owner />}
+              {owner && (owner.extra_fee_exempt
+                ? <p>추가비용 면제 대상입니다. 객실 업그레이드·인원 추가·추가 침구 비용은 0원으로 적용됩니다.</p>
+                : <ServiceRateGuide owner />)}
               <div className="portal-grid">
                 {!owner && <>
                   <label>예약자 이름<input name="booker_name" required maxLength={100} autoComplete="name" /></label>
@@ -549,11 +553,11 @@ export function BookingApplicationForm({
               </button>
               {quote && (
                 <p role="status">
-                  {owner
+                  {quote.extra_fee_exempt ? '추가비용 면제 적용 · ' : <>{owner
                     ? `업그레이드 차액 50% ${quote.upgrade_amount.toLocaleString()}`
                     : `객실료 ${quote.room_amount.toLocaleString()}`}
                   원 + 인원 추가 {quote.guest_fee.toLocaleString()}원 + 침구{" "}
-                  {quote.bedding_fee.toLocaleString()}원 ={" "}
+                  {quote.bedding_fee.toLocaleString()}원 ={" "}</>}
                   <strong>총 {quote.total.toLocaleString()}원</strong>
                 </p>
               )}
