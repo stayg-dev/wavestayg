@@ -148,7 +148,7 @@ function savingMarkup(c){
   let note='';
   if(c.missing)note='<div class="priceNote">일반 요금은 문의 시 안내해 드려요.</div>';
   else if(c.delta<=0)note=`<div class="priceNote">${benefitText(c)}</div>`;
-  else note=`<div class="staySaving"><strong>${c.from?'최대':'총'} ${shortMoney(c.delta)} 절약</strong><span>(1박당 ${daily(c.delta,c.n)})</span></div>`;
+  else note=`<div class="staySaving"><strong>${c.from?'최대':'총'} ${shortMoney(c.delta)} 절약</strong><span>(${originalNightText(c)})</span></div>`;
   return `<div class="stayPrice"><strong>총 ${shortMoney(c.total)}${plus(c.s,c.p)}</strong><span>${per(c.s,c.p)}</span></div>${note}`;
 }
 

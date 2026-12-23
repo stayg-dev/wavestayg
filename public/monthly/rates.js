@@ -19,30 +19,40 @@ function stayQuote(date,p){
 // 요일 순서는 일~목, 금, 토. 공휴일 전날 추가 요금은 반영하지 않는다.
 const exampleArrivals=['2027-01-03','2027-04-01','2027-07-17'];
 const tariffRows=[
-  {label:'9~4월',rates:[60000,80000,100000]},
-  {label:'5~6월',rates:[85000,105000,125000]},
-  {label:'7/15~8/15 (피크 제외)',rates:[135000,165000,188000]},
-  {label:'7/23~8/8 (피크)',rates:[188000,208000,228000]}
+  {name:'비수기',label:'9~4월',rates:[60000,80000,100000]},
+  {name:'준성수기',label:'5~6월',rates:[85000,105000,125000]},
+  {name:'성수기',label:'7/15~8/15 (피크 제외)',rates:[135000,165000,188000]},
+  {name:'피크시즌',label:'7/23~8/8 (피크)',rates:[188000,208000,228000]}
 ];
 function regularNight(d) {
-  const md=(d.getUTCMonth()+1)*100+d.getUTCDate(), weekday=d.getUTCDay();
-  const tier=md>=901||md<=430?0:md<=630?1:md>=723&&md<=808?3:md>=715&&md<=815?2:-1;
+  const weekday=d.getUTCDay();
+  const tier=regularTier(d);
   return tariffRows[tier]?.rates[weekday>=5?weekday-4:0]??null;
+}
+function regularTier(d) {
+  const md=(d.getUTCMonth()+1)*100+d.getUTCDate();
+  return md>=901||md<=430?0:md<=630?1:md>=723&&md<=808?3:md>=715&&md<=815?2:-1;
+}
+// 같은 날짜를 일반 요금표로 예약했을 때의 1박 평균(원 단위 반올림).
+function originalNightText(c){
+  return '정상가 1박당 약 '+money(Math.round(c.normal/c.n));
 }
 function priceDifference(s,p,arrival=''){
   const start=arrival||exampleArrivals[s], q=stayQuote(start,p), n=nights[p];
   const base={s,p,n,start,example:!arrival,end:q?.end,from:!!plus(s,p),total:fees[s][p]};
   if(!q||q.s!==s||q.mixed)return {...base,mixed:true};
   let normal=0;
+  const tiers=[];
   const cursor=new Date(start+'T00:00:00Z');
   for(let i=0;i<n;i++){
     const price=regularNight(cursor);
     if(!price)return {...base,missing:true};
     normal+=price;
+    if(!tiers.includes(regularTier(cursor)))tiers.push(regularTier(cursor));
     cursor.setUTCDate(cursor.getUTCDate()+1);
   }
   const delta=normal-base.total;
-  return {...base,normal,delta,percent:Math.round(Math.abs(delta)*100/normal)};
+  return {...base,normal,delta,tiers,percent:Math.round(Math.abs(delta)*100/normal)};
 }
 const shortMoney=x=>x%10000?money(x):x/10000+'만 원';
 const daily=(x,n)=>(x%n?'약 ':'')+money(Math.round(x/n));
