@@ -1,0 +1,18 @@
+@font-face{font-family:WaveKR;src:url(assets/regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:WaveKR;src:url(assets/bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:WaveSerif;src:url(assets/serif.woff) format("woff");font-weight:400;font-display:swap}
+*{box-sizing:border-box}
+html{color:#162e39;font-family:Arial,WaveKR,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%;word-break:keep-all;letter-spacing:-.035em}
+body,h1,h2,h3,h4,p,figure,ul,ol{margin:0}
+button,a,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit}
+button,a{cursor:pointer;-webkit-tap-highlight-color:transparent;text-decoration:none}
+button{background:none;padding:0;border:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #46abbf;outline-offset:4px}
+svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6;vertical-align:middle;display:inline-block;width:22px;height:22px;flex:none}
+img{display:block;max-width:100%}
+.x{width:34px;height:34px;display:grid;place-items:center;position:relative}
+.x:after,.x:before{content:'';position:absolute;width:20px;height:1.6px;background:currentColor;transform:rotate(45deg)}
+.x:after{transform:rotate(-45deg)}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

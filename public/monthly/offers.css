@@ -1,0 +1,177 @@
+/* Long-stay offer */
+.journal .invite{padding-block:clamp(32px,3.1vw,54px) clamp(38px,3.6vw,64px)}
+.journal .pick{padding:0}
+.journal .pick h1#invite-title{font-size:clamp(40px,3.8vw,56px);line-height:1.16;margin:10px 0 12px}
+.journal .facts{margin:15px 0 20px}
+/* One season, one duration and the active quote. */
+#rates{border-top:1px solid var(--border);padding-top:13px;container-type:inline-size}
+.chooseSeason,.seasonPicker,.viewRates,.seasonText,.stayPrice,.staySaving,#savedDate{display:flex;align-items:center}
+.chooseSeason{justify-content:space-between;margin-bottom:12px}
+.seasonPicker,.viewRates{min-height:44px}
+.seasonPicker{position:relative;gap:8px;cursor:pointer;line-height:1.35}
+.seasonPicker>svg{width:19px;color:var(--accent)}
+#staySeason{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;font-size:1rem}
+.seasonPicker:focus-within{outline:2px solid var(--accent);outline-offset:3px;border-radius:5px}
+.seasonPicker:after{content:"";width:7px;height:7px;transform:rotate(45deg);border:solid var(--ink);border-width:0 1.6px 1.6px 0;margin:-4px 4px 0 3px}
+.seasonText{gap:10px;font-size:1.0625rem;font-weight:700}
+.seasonText span{font-size:.9375rem;color:var(--muted);font-weight:400}
+.viewRates{font-size:.938rem;gap:6px;color:var(--muted)}
+.viewRates svg{width:17px;height:17px}
+.viewRates:hover,.seasonPicker:hover .seasonText{color:var(--accent)}
+#rates #savedDate{margin:0 0 15px;font-size:.875rem;gap:7px}
+#rates .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:5px;gap:4px;border-radius:100px;background:#eff4fa}
+#rates .plans button{height:50px;border-radius:100px;font-size:1.125rem;font-weight:700;color:#526882;transition:background .16s,color .16s}
+#rates .plans button:hover{color:var(--accent)}
+#rates .plans button[aria-pressed=true]{color:#fff;background:var(--accent)}
+#rates button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#discount{margin:29px 0 28px}
+.stayPrice{gap:18px;align-items:baseline;flex-wrap:wrap;row-gap:4px}
+.stayPrice strong{font:700 clamp(2.25rem,8.6cqi,2.9rem)/1.25 var(--title);letter-spacing:-.065em;color:var(--ink)}
+.stayPrice span{font-size:1.1875rem;color:var(--muted);letter-spacing:-.035em}
+.staySaving{gap:8px;flex-wrap:wrap;margin-top:10px;line-height:1.4;color:var(--accent);font-size:1.125rem;letter-spacing:-.035em}
+.staySaving strong{position:relative;isolation:isolate}
+.staySaving strong:after{content:"";position:absolute;z-index:-1;bottom:0;left:-1%;width:102%;height:.39em;background:#ffdf9b;transform:rotate(-1.4deg);border-radius:32% 16% 30% 10%}
+.staySaving span{font-size:1rem;line-height:1.25;white-space:nowrap}
+.priceNote{margin-top:9px;font-size:1rem;color:var(--accent)}
+#rates .confirm{height:58px;background:var(--accent);border-radius:100px;font-size:1.125rem}
+#rates .confirm:hover{background:var(--ink)}
+@media(min-width:761px){
+ .journal .pick{padding-block:16px}
+ .journal .facts{margin:20px 0 26px}
+ .journal .pick h1#invite-title{margin:15px 0 18px;font-size:clamp(42px,4.08vw,59px)}
+}
+@container (max-width:445px){
+ .stayPrice{gap:12px;row-gap:4px}
+ .stayPrice strong{font-size:clamp(1.8rem,9.6cqi,2.375rem)}
+ .stayPrice span{font-size:1.02rem}
+ .staySaving{font-size:1.02rem;gap:9px}
+ .staySaving span{font-size:.938rem;}
+ #discount{margin:23px 0 24px}
+ #rates .plans button{height:45px;font-size:1.0625rem}
+ #rates .confirm{height:53px;font-size:1.0625rem}
+ .seasonText{font-size:1rem;gap:8px}
+ .seasonText span,.viewRates{font-size:.875rem}
+ .chooseSeason{margin-bottom:8px}
+}
+@container (max-width:345px){
+ .staySaving{font-size:1rem;gap:8px;flex-wrap:wrap}
+ .staySaving span{font-size:.875rem;}
+ .stayPrice{gap:10px;row-gap:4px}
+ .stayPrice span{font-size:.9375rem}
+ .seasonPicker,.viewRates,.seasonText{gap:6px}
+ .seasonPicker:after{margin-left:1px}
+ .seasonText span{font-size:.8125rem}
+ #rates #savedDate{font-size:.8125rem}
+}
+@container (max-width:299px){
+ .stayPrice strong{font-size:1.58rem}
+ .stayPrice span,.seasonText,.viewRates{font-size:.875rem}
+ .staySaving{font-size:.938rem;gap:6px}
+ .staySaving span{font-size:.813rem;}
+ .seasonPicker>svg{display:none}
+}
+@media(max-width:760px){
+ #rates{padding-top:7px}
+ .journal .invite .facts{margin-bottom:18px}
+}
+@media(min-width:761px) and (max-height:760px){
+ .journal .invite .pick{padding:0}
+ .journal .invite .facts{margin:13px 0 17px}
+ .journal .invite #rates{padding-top:7px}
+ .journal .invite #discount{margin:21px 0 23px}
+}
+/* Comparison and payment terms are available on demand. */
+#rateInfo{width:min(520px,94vw);padding:28px;max-height:90dvh;letter-spacing:-.025em}
+#rateInfo .dialogHead{margin-bottom:6px}
+#rateInfo p{padding:0;line-height:1.65;font-size:.938rem}
+#rateInfo table{margin:17px 0;border-collapse:collapse;border-top:1px solid #9eb3d0;table-layout:fixed;width:100%;font-size:.938rem;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+#rateInfo :is(td,th){font-size:inherit;text-align:right;padding:11px 6px;line-height:1.4;width:auto}
+#rateInfo th:first-child{text-align:left;width:23%}
+#rateInfo .chosen{color:var(--accent);background:var(--soft);font-weight:700}
+#rateInfo thead{background:transparent;color:var(--muted)}
+#rateInfo .rateReference{font-size:.875rem}
+.compareBreakdown>div{display:flex;justify-content:space-between;gap:5px;font-size:.9375rem;margin-top:9px;align-items:baseline}
+.compareBreakdown .difference{color:var(--accent);font-weight:700;font-size:1.0625rem}
+#rateInfo .rateRules{border-top:1px solid var(--border);padding-block:15px;margin-top:17px}
+#rateInfo .rateRules p:first-child{color:var(--ink);font-weight:700;margin-bottom:3px}
+#rateInfo .rateBasis{border-top:1px solid var(--border);border-bottom:0}
+#rateInfo summary{padding:14px 0 4px;font-size:.938rem}
+#rateInfo summary i{width:15px}
+#rateInfo .rateBasis p{font-size:.875rem;margin-top:12px}
+#rateInfo .rateBasis a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+#rateInfo .rateBasis th:first-child{width:35%}
+#rateInfo .rateBasis th span{display:inline-block;font-weight:400}
+@media(max-width:495px){
+ #rateInfo{padding:20px}
+ #rateInfo table,#rateInfo .rateReference,#rateInfo .compareBreakdown>div{font-size:.875rem}
+ #rateInfo :is(th,td){padding:9px 2px}
+ #rateInfo .rateBasis table{font-size:.8125rem}
+ #rateInfo .rateBasis th span{display:block}
+ #rateInfo .dialogHead{top:-20px}
+}
+@media(max-width:369px){
+ #rateInfo table,#rateInfo .compareBreakdown>div{font-size:.8125rem}
+ #rateInfo .rateBasis table{font-size:.75rem}
+ #rateInfo{padding-inline:15px}
+}
+.journal #inquiry .dialogSaving{border-top:1px solid #ccdcf0;padding-top:6px;margin-top:5px;color:var(--accent)}
+.journal #gift{background:#fff7e9;color:var(--ink);text-align:center;padding:clamp(56px,5.5vw,92px) 0}
+#gift .sub{color:#994908}
+#gift h2 em{color:#b44912;font-style:normal}
+#gift h2{margin:12px 0 14px;text-wrap:balance}
+#gift .wrap>p{font-size:17px;line-height:1.75;color:#615446;text-wrap:balance}
+.giftList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;gap:clamp(12px,1.4vw,24px);margin:32px 0}
+.giftList li{display:flex;flex-direction:column;align-items:center}
+.productImg{overflow:hidden;border-radius:15px;aspect-ratio:1.1;position:relative;width:100%;isolation:isolate}
+.productImg img{width:100%;height:100%;object-fit:cover}
+.productImg span{position:absolute;top:13px;left:13px;background:white;color:#783c10;padding:4px 10px;font-size:14px;border-radius:6px;font-weight:700}
+.item-keyboard .productImg span,.item-eggs .productImg span{background:#1b579a;color:white}
+.item-porcelain .productImg img{object-position:50% 88%}
+@media(max-width:760px){.item-porcelain .productImg img{object-position:50% 100%}}
+.item-porcelain .productImg span{color:white;background:#23604a}
+.giftList h3{font-size:clamp(20px,1.8vw,26px);margin:17px 0 5px}
+.giftList strong{font-size:17px;color:#a43a0a}
+.giftList .item-porcelain strong{color:#27614c}
+.giftList .item-keyboard strong,.giftList .item-eggs strong{color:#174c8c}
+.giftList small{margin-top:4px;color:#5f5549;font-size:15px}
+.giftAction{border-top:1px solid #e5d8c3;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding-top:25px}
+.giftAction p{font-size:16px;color:#433422;font-weight:700}
+.giftAction small{font-size:14px;color:#665647;line-height:1.55;margin-top:4px}
+.giftAction button{height:52px;background:var(--accent);flex:none;padding-inline:24px}
+.giftAction button:hover{background:var(--ink)}
+@media(min-width:761px) and (max-height:820px){
+ .journal .invite{padding:26px 0 36px}
+ .journal .pick h1#invite-title{font-size:clamp(35px,3.1vw,48px)}
+ .journal .facts{margin:10px 0 14px}
+}
+@media(min-width:761px) and (max-width:990px){
+ .postcard .visual img{object-position:56% center}
+ .postcard .hand{left:7%;width:91%;top:12%}
+ .giftList strong{font-size:15px}
+ .giftAction button{padding-inline:16px;font-size:15px}
+}
+@media(max-width:760px){
+ .journal .invite{padding:19px 0 32px;gap:19px}
+ .journal .pick h1#invite-title{font-size:clamp(31px,8.2vw,42px);margin:7px 0 12px;line-height:1.24}
+ .journal .facts{margin:12px 0 16px}
+ .postcard{aspect-ratio:1.19}
+ .postcard .hand{width:62%;left:6%;top:3%}
+ .postcard[data-show=dawn] .visual img{object-position:50% 76%}
+ .journal #gift{padding-block:44px}
+ #gift h2 em{display:block}
+ #gift .wrap>p{font-size:16px}
+ .giftList{grid-template-columns:1fr 1fr;gap:24px 14px;margin:24px 0}
+ .productImg{aspect-ratio:1;border-radius:11px}
+ .productImg span{font-size:12px;top:8px;left:8px;padding:3px 7px}
+ .giftList h3{font-size:19px;margin:11px 0 3px}
+ .giftList strong{font-size:15px}
+ .giftList small{font-size:13px;margin-top:2px}
+ .giftAction{display:grid;text-align:center;gap:18px;padding-top:18px}
+ .giftAction p{font-size:15px}
+ .giftAction small{font-size:13px;text-wrap:balance}
+}
+@media(max-width:365px){
+ .giftList strong{font-size:14px}
+ .giftAction p{font-size:14px}
+ .giftList small{font-size:12px}
+}

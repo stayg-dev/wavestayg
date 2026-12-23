@@ -1,0 +1,305 @@
+body.journal{
+ --ink:#142947;--accent:#154fbc;--border:#dae1e9;--soft:#eff6ff;--paper:#fff;--muted:#536276;
+ --round:12px;--title:Arial,WaveKR,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--sun:#ff883f;
+ --span:min(88%,1190px)
+}
+.journal .wrap{width:var(--span)}
+.journal :is(h1,h2,h3){font-weight:700;letter-spacing:-.06em}
+.journal .sub{font-size:12px;letter-spacing:.17em}
+.journal header{height:82px;padding:0 max(6%,calc((100% - 1190px)/2));background:white;color:var(--ink);border-bottom:1px solid #e6eaf1}
+.journal nav{gap:clamp(21px,2.62vw,40px);padding-right:24px}
+.journal nav a{font-weight:700;font-size:15px;letter-spacing:-.035em}
+.journal nav a:first-child,.journal nav a:hover{color:var(--accent)}
+.journal nav a:after{height:2px;bottom:1px}
+.journal .contact{padding:0 22px;height:42px;color:white;background:var(--accent);border:0;font-weight:700;font-size:15px}
+.journal .contact:hover,.journal .confirm:hover{background:var(--ink);color:white}
+.journal .cta,.journal .fixedCTA a{border-radius:9px}
+section[id],#rates{scroll-margin-top:18px}
+.invite{display:grid;grid-template-columns:1.1fr 1fr;gap:6.6%;align-items:stretch;padding:clamp(36px,4vw,68px) 0 clamp(52px,5vw,80px)}
+.postcard{isolation:isolate;position:relative;overflow:hidden;border-radius:17px;background-color:#4f94ca;color:#fff}
+.postcard .visual{z-index:-2}
+.postcard .visual img{object-position:50% 52%}
+.postcard:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a1b32a6,transparent 17%);z-index:-1;pointer-events:none}
+.postcard .hand{position:absolute;top:6.4%;left:11.5%;width:83%;transform:rotate(-7deg);pointer-events:none}
+.postcard:not([data-show=dawn]) .hand{display:none}
+.hand svg{display:block;height:auto;width:100%;stroke:#fffdf1;stroke-width:4.2px;overflow:visible}
+.hand .sunInk{stroke:#ffbd4b;stroke-width:3.5}
+.photoFoot{position:absolute;left:5%;right:5%;bottom:22px;display:flex;align-items:center;gap:17px}
+.photoFoot .progress{width:68px;background:#ffffff82;height:2px}
+.photoFoot .progress i{width:25%}
+.photoFoot .slideControl{font-size:14px;font-weight:bold;gap:11px}
+.photoFoot figcaption{font-size:12px;text-shadow:0 1px 4px #15263c89;color:white;letter-spacing:-.02em}
+.photoBtns{display:flex;gap:9px;margin-left:auto}
+.photoBtns button{width:41px;height:41px;border-radius:50%;display:grid;place-items:center;background:#ffffff1a;border:1px solid #fffd}
+.photoBtns svg{width:20px}
+.photoBtns button:hover{background:white;color:var(--ink)}
+.journal .pick{display:block;align-self:center;min-width:0;padding:4px 0}
+.where{color:var(--accent);display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700}
+.where svg{width:18px;height:18px;stroke-width:2}
+.where:hover,.facts a:hover{text-decoration:underline;text-underline-offset:4px}
+.pick h1#invite-title{font-size:clamp(46px,4.3vw,64px);line-height:1.16;margin:15px 0 17px;letter-spacing:-.075em}
+.pick h1 em{color:var(--accent);font-style:normal;position:relative;display:inline-block}
+.pick h1 em svg{position:absolute;left:2%;bottom:-.04em;stroke-width:4.2;stroke:var(--sun);height:.18em;width:103%}
+.lead{line-height:1.72;font-size:clamp(16px,1.27vw,18px);max-width:27em;letter-spacing:-.038em;text-wrap:pretty}
+.facts{display:flex;margin:17px 0 23px;align-items:center;gap:16px;font-size:15px;font-weight:700}
+.facts a{display:flex;align-items:center;gap:8px}
+.facts a svg:first-child{color:var(--accent);width:21px}
+.facts span{font-size:14px;padding-left:16px;font-weight:400;border-left:1px solid #b9c7da;line-height:1.05;color:var(--muted)}
+.journal .seasons{display:grid;background:#f1f4f8;padding:4px;margin:0 0 12px;border-radius:11px;gap:2px}
+.journal .seasons button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:15px;line-height:1.25;padding:8px 0;border-radius:8px}
+.journal .seasons button:hover,.journal .seasons button[aria-pressed=true]{color:var(--accent);background:white}
+.journal .seasons small{font-size:12px;margin:0;color:inherit}
+.journal .plans{gap:7px}
+.journal .plan{min-height:54px;padding:11px 17px;gap:11px;border:1px solid #dbe1eb;border-radius:9px;font-variant-numeric:tabular-nums}
+.journal .plan[aria-pressed=true]{background:#f0f6ff;border-color:var(--accent)}
+.journal .plan:hover{border-color:var(--accent)}
+.journal .plan span{font-size:17px}
+.journal .plan i{width:17px;height:17px;flex:none}
+.journal .plan span small{color:#99430b;background:#ffe9cd;padding:2px 6px;font-weight:bold;border-radius:4px;font-size:12px}
+.journal .plan strong{display:flex;align-items:center;gap:18px;font-size:19px;letter-spacing:-.02em}
+.journal .plan strong small{font-weight:400;font-size:13px;margin:0;letter-spacing:-.02em}
+.journal .included{margin:14px 0;justify-content:center;font-size:14px}
+.journal .confirm,.journal .fixedCTA button{background:var(--accent)}
+.journal .confirm{height:58px;font-size:18px}
+.journal .confirm:hover{background:#0c3d95}
+.journal .hint{font-size:12.5px;margin-top:10px;line-height:1.6;color:#606e81;text-wrap:balance}
+.journal .section{padding-block:clamp(72px,7vw,116px)}
+.dayBook{background:#eef5fc}
+.chapter{text-align:center;margin:0 0 38px}
+.journal h2{font-size:clamp(29px,3vw,45px);margin:13px 0 16px}
+.chapter h2{margin-bottom:12px}
+.storyPair,.homeBase{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.storyPair button{position:relative;text-align:left;isolation:isolate;overflow:hidden;aspect-ratio:1.78;color:white;border-radius:14px;display:flex;flex-direction:column;align-items:start;justify-content:space-between;padding:clamp(22px,2.6vw,40px);background:var(--ink)}
+.storyPair button[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:4px}
+.storyPair button:focus-visible{box-shadow:0 0 0 6px #f9a449}
+.storyPair img,.storyPair button:before{content:"";position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .45s ease}
+.storyPair button:first-child img{object-position:48% center}
+.storyPair button:last-child img{object-position:59% center}
+.storyPair button:before{z-index:-1;background:linear-gradient(#081e396f,transparent 29%,transparent 44%,#06152ccf 100%)}
+.storyPair button:hover img{transform:scale(1.04)}
+.storyNumber{font:700 13px/1.5 Arial,sans-serif;letter-spacing:.15em;text-shadow:0 1px 6px #13233baa}
+.storyName{display:block;font-size:clamp(24px,2.15vw,36px);letter-spacing:-.055em;font-weight:bold;line-height:1.4}
+.storyName small{color:white;font-size:16px;margin-top:7px;letter-spacing:-.025em;font-weight:400}
+.tick{position:absolute;right:5.3%;top:8%;display:grid;place-items:center;background:#00142c30;border:1px solid #ffffffae;border-radius:50%;width:34px;height:34px}
+.tick svg{opacity:0;width:19px;stroke-width:2.4}
+[aria-pressed=true] .tick{background:white;color:var(--accent)}
+[aria-pressed=true] .tick svg{opacity:1}
+.route,.steps ol{list-style:none;padding:0;margin:42px 0 30px;display:grid;grid-template-columns:repeat(3,1fr)}
+.route li,.steps li{padding:0 clamp(20px,3.1vw,58px);border-left:1px solid #c9d8ea}
+.route li:first-child,.steps li:first-child{border:0;padding-left:0}
+.route li:last-child,.steps li:last-child{padding-right:0}
+.route span,.steps li>span{font-size:14px;font-weight:bold;color:var(--accent)}
+.route h3,.steps h3{font-size:clamp(20px,1.6vw,25px);margin:9px 0 12px}
+.route p,.steps ol p{font-size:16px;line-height:1.78;letter-spacing:-.033em}
+.journeyFoot{display:flex;align-items:center;gap:20px;justify-content:space-between;border-top:1px solid #c9d8ea;padding-top:21px}
+.nextLink{display:inline-flex;color:var(--accent);font-weight:700;align-items:center;gap:4px;flex:none;font-size:16px}
+.nextLink svg{width:16px;height:16px;stroke-width:2.2}
+.nextLink:hover{text-decoration:underline;text-underline-offset:5px}
+.homeBase{align-items:center;grid-template-columns:.9fr 1.1fr;gap:8%}
+.roomWords h2{line-height:1.3;margin-bottom:20px}
+.roomWords h3{margin:30px 0 16px;font-size:20px}
+.roomNotes{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:13px 0;margin:0 0 22px}
+.roomNotes>div{display:grid;grid-template-columns:78px 1fr;margin:8px 0;font-size:15px}
+.roomNotes dd{margin:0;color:var(--muted)}
+.roomNotes dt{font-weight:700}
+.albumWrap .frame{aspect-ratio:1.5}
+.albumWrap .caption{margin:16px 0 0;line-height:1.5;font-size:1rem;letter-spacing:-.03em}
+.albumWrap .caption strong{font-size:1.125rem;color:var(--ink);letter-spacing:-.045em}
+.sceneLine{display:block;margin-top:4px;text-wrap:pretty}
+.albumWrap small{font-size:.875rem;margin-top:10px}
+.albumWrap .thumbs{margin-top:14px}
+.journal #album[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.journal #album .visual{position:relative;inset:auto;grid-area:1/1}
+.journal #album .largeBtns{position:relative;inset:auto;grid-area:1/1;align-self:center;margin:0 14px;pointer-events:none}
+.journal #album p{position:static;grid-area:2/1;font-size:1rem;padding:14px 18px 18px}
+.journal #album p strong{font-size:1.125rem}
+.sceneCount{margin-left:14px;color:#bdd1e7;font-size:.875rem;font-weight:400;letter-spacing:.015em;white-space:nowrap}
+#album .sceneLine{color:#e0eaf6}
+@media(max-width:1040px){.albumWrap .sceneLine{min-height:3em;text-wrap:balance}}
+.journal .giftWrap h2{font-size:clamp(39px,4.1vw,66px);line-height:1.24}
+.journal .giftWrap{gap:7%}
+.journal .coffeeImage{border-radius:14px}
+.journal .localPartner{border-bottom:0}
+.journal .localActions a:first-child{background:var(--accent)}
+.journal .neighborhood{background:#f4f8fc}
+.journal .steps ol{margin-bottom:0}
+.steps li>span{font:italic 38px/1.25 Georgia,serif;color:var(--accent)}
+.steps li{display:flex;flex-direction:column;align-items:start}
+.steps li p{margin-bottom:16px}
+.steps li .nextLink{margin-top:auto}
+.journal .end{background:var(--accent)}
+.journal .end h2{font-size:clamp(26px,2.4vw,36px);margin-top:0}
+.journal .end .cta:hover{background:var(--ink);color:white}
+.journal .dialogHead h2{margin:0;font-size:22px}
+.journal .fixedCTA a{color:var(--accent);border-color:var(--accent)}
+@media(max-width:1180px){
+ body.journal{--span:91%}
+ .journal header{padding-inline:4.5%}
+ .journal nav{padding-right:0;gap:22px}
+ .journal nav a{font-size:14px}
+ .invite{gap:4%;grid-template-columns:1fr 1fr}
+ .journal .plan{padding:10px 12px;gap:9px}
+ .journal .plan strong{gap:12px;font-size:18px}
+ .journal .plan strong small{font-size:12.5px}
+ .photoFoot{gap:10px}
+ .photoFoot .progress{width:42px}
+ .homeBase{gap:5%}
+}
+@media(min-width:931px) and (max-height:825px){
+ .journal header{height:72px}
+ .invite{padding-block:32px 42px}
+ .pick h1#invite-title{font-size:clamp(42px,3.85vw,55px);margin-block:9px 11px}
+ .lead{font-size:16px;line-height:1.65}
+ .facts{margin:12px 0 16px}
+ .journal .plan{min-height:49px;padding-block:9px}
+ .journal .seasons button{padding-block:7px}
+ .journal .included{margin:11px 0}
+ .journal .confirm{height:53px}
+}
+@media(max-width:1000px){
+ .journal .plan strong{flex-direction:column-reverse;align-items:flex-end;gap:2px}
+ .journal .plan{padding-block:8px}
+ .journal .plan strong small{font-size:12px}
+ .journal .localActions{flex-wrap:wrap}
+}
+@media(max-width:930px){
+ .journal header{height:73px}
+ .journal nav.shown{gap:0;padding:12px 5% 26px}
+ .journal nav a{font-size:16px}
+ .invite{grid-template-columns:1fr 1.14fr;gap:3.6%}
+ .photoFoot figcaption{display:none}
+ .journal .pick{padding:0}
+ .pick h1#invite-title{font-size:42px;margin:11px 0}
+ .lead{font-size:15px}
+ .facts{margin:12px 0 16px;gap:10px;font-size:14px}
+ .facts span{font-size:13px;padding-left:10px}
+ .journal .plan{gap:9px}
+ .journal .plan span{gap:6px;font-size:16px}
+ .journal .plan strong{font-size:17px}
+ .journal .included{margin:11px 0;font-size:13px}
+ .journal .confirm{font-size:16px;padding:0 9px;height:51px}
+ .journal .hint{font-size:12px}
+ .journal .seasons button{font-size:14px}
+ .journal .seasons small{font-size:11px}
+ .storyPair{gap:18px}
+ .storyPair button{aspect-ratio:1.35}
+ .storyName small{font-size:14px}
+ .journeyFoot small{font-size:13px}
+ .homeBase{gap:4%;grid-template-columns:1fr 1fr}
+ .albumWrap .frame{aspect-ratio:1.02}
+ .roomNotes>div{grid-template-columns:65px 1fr}
+ .journal .giftWrap{gap:4%}
+ .journal .localPartner{gap:5%}
+ .route p,.steps ol p,.roomWords>p{font-size:15px}
+}
+@media(max-width:760px){
+ body.journal{--span:min(89%,570px)}
+ .journal header{height:64px;padding:0 5.5%}
+ .journal .contact{height:34px;padding:0 14px;font-size:13px}
+ .journal .contact svg{display:none}
+ .invite{grid-template-columns:1fr;padding:22px 0 43px;gap:26px}
+ .postcard{aspect-ratio:1.06;border-radius:12px}
+ .postcard .hand{width:69%;left:8%;top:3.9%}
+ .postcard .visual img{object-position:50% 57%}
+ .postcard[data-show=dawn] .visual img{object-position:50% 72%}
+ .postcard:before{background:linear-gradient(0deg,#0a1b32a8,transparent 25%)}
+ .photoFoot{display:grid;grid-template-columns:1fr auto;bottom:13px;gap:3px 10px;left:4.4%;right:4.4%}
+ .photoFoot .photoBtns{grid-area:1/2/3/3}
+ .photoFoot .slideControl{font-size:12px;gap:7px}
+ .photoFoot .slideControl span:nth-child(3){margin-right:0}
+ .photoFoot figcaption{display:block;font-size:12px;line-height:1.42}
+ .photoBtns{gap:7px}
+ .photoBtns button{width:34px;height:34px}
+ .photoBtns button svg{width:16px}
+ .where{font-size:14px}
+ .pick h1#invite-title{font-size:clamp(32px,9.3vw,46px);line-height:1.23;margin:9px 0 12px;letter-spacing:-.065em}
+ .lead{font-size:15px;max-width:100%}
+ .facts{margin:15px 0 21px}
+ .journal .plan{min-height:58px}
+ .journal .confirm{height:54px}
+ .journal .included{margin:14px 0}
+ .journal .section{padding-block:56px}
+ .journal h2{font-size:clamp(25px,6.7vw,34px);margin:10px 0 14px;line-height:1.33}
+ .journal .sub{font-size:11px}
+ .chapter{margin-bottom:26px}
+ .chapter h2{margin-bottom:9px;text-wrap:balance}
+ .chapter p{font-size:15px;text-wrap:balance}
+ .storyPair{gap:14px}
+ .storyPair button{aspect-ratio:.85;padding:15px 13px;border-radius:10px}
+ .storyPair button:before{background:linear-gradient(#07152963,transparent 30%,#0715293d 45%,#071b35df)}
+ .storyPair button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:3px}
+ .storyNumber{font-size:10px;letter-spacing:.03em}
+ .storyName{line-height:1.36;font-size:clamp(16px,4.42vw,22px);text-wrap:balance}
+ .storyName small{display:none}
+ .tick{width:23px;height:23px;right:10px;top:11px}
+ .tick svg{width:15px}
+ .route,.steps ol{display:flex;flex-direction:column;margin:28px 0 22px}
+ .route li,.steps li{padding:19px 0 0;margin-top:19px;border-left:0;border-top:1px solid #c9d8ea}
+ .route li:first-child,.steps li:first-child{padding-top:0;margin-top:0}
+ .route span{display:inline-block;font-size:13px;vertical-align:middle;color:white;background:var(--accent);border-radius:5px;padding:2px 8px;margin-right:10px}
+ .route h3{display:inline-block;vertical-align:middle;margin:0;font-size:18px}
+ .route p{margin-top:9px}
+ .steps li{display:block}
+ .steps li>span{display:inline-block;vertical-align:middle;font-size:24px;margin-right:9px}
+ .steps li h3{display:inline-block;vertical-align:middle;font-size:18px;margin:0}
+ .steps li p{margin:9px 0}
+ .journeyFoot{display:block}
+ .journeyFoot small{margin-bottom:14px}
+ .nextLink{font-size:15px}
+ .homeBase{display:flex;flex-direction:column;gap:26px;align-items:stretch}
+ .albumWrap .frame{aspect-ratio:1.44}
+ .albumWrap .thumbs{gap:5px;margin-top:10px}
+ .albumWrap .caption{margin-top:13px}
+ .roomWords h3{font-size:19px;margin:19px 0 12px}
+ .roomNotes{margin-bottom:16px}
+ .roomNotes>div{font-size:14px}
+ .journal .giftWrap{gap:30px;padding-block:52px;display:flex;flex-direction:column;text-align:center}
+ .journal .giftWrap h2{font-size:clamp(34px,9vw,45px);margin:13px 0 19px}
+ .journal .giftWrap p{font-size:15.5px;line-height:1.73;letter-spacing:-.045em}
+ .journal .eggpic img{aspect-ratio:1.4}
+ .journal .localPartner{display:flex;flex-direction:column;gap:26px}
+ .journal .coffeeImage{aspect-ratio:1.41;min-height:0}
+ .localCopy{width:100%}
+ .journal .dialogHead h2{font-size:19px;margin:0}
+ .journal .end h2,.journal .location h2{font-size:25px}
+ .journal .end .wrap,.journal footer .wrap{padding-block:40px}
+ .journal .guide{display:block}
+ .journal .guide>div>p{display:none}
+}
+@media(max-width:365px){
+ .journal .tools{gap:6px}
+ .journal .plan strong{font-size:16px}
+ .journal .plan span{display:block}
+ .journal .plan span small{margin-top:4px;font-size:11px}
+ .journal .seasons small{font-size:10px}
+ .journal .included{font-size:12px;gap:6px}
+ .journal .included span:before{margin-right:6px}
+ .facts,.facts span{font-size:12px}
+ .storyPair button{aspect-ratio:.76;padding:11px}
+ .storyNumber{font-size:9px;letter-spacing:0}
+ .tick{width:19px;height:19px;top:9px;right:7px}
+ .journal .giftWrap p{font-size:14px}
+ .journal .confirm{font-size:15px}
+}
+.journal .nextLink{text-decoration:underline;text-decoration-color:#90afd9;text-underline-offset:5px;text-decoration-thickness:1px}
+.journal .nextLink:hover{text-decoration-color:currentColor}
+.journal .facts a{text-decoration:underline;text-decoration-color:#b3c0ce;text-underline-offset:4px}
+.journal #inquiry select{appearance:none;padding-right:29px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 7l6 6 6-6' fill='none' stroke='%23142947' stroke-width='1.6'/%3E%3C/svg%3E");background-size:15px;background-repeat:no-repeat;background-position:right 11px center}
+.journal .seasons small{font-size:.82rem}
+.journal .hint{font-size:.84rem}
+.journal .storyNumber{font-size:.8125rem}
+@media(min-width:761px) and (max-width:1070px){
+ .journal .plan strong{flex-direction:column-reverse;align-items:flex-end;gap:2px}
+ .journal .plan{padding-block:8px}
+ .journal .plan strong small{font-size:12px}
+}
+@media(max-width:760px){
+ .journal .seasons small,.journal .hint,.journal .storyNumber,.journal .sub{font-size:.75rem}
+ .journal .storyNumber{letter-spacing:.03em}
+ .journal .route p,.journal .steps p,.journal .roomWords>p,.journal .chapter p,.journal .lead{font-size:1rem}
+ .journal .storyPair button{padding-inline:12px}
+ .journal .dayBook .route p{text-wrap:pretty;line-height:1.6}
+ .journal .dayBook .journeyFoot small{margin-bottom:8px;font-size:.8125rem}
+ .journal .lead{letter-spacing:-.055em}
+}
+@media(max-width:369px){.journal .seasons small{font-size:11px}.journal .lead br{display:none}.journal .lead br:after{content:" "}.journal .storyNumber{font-size:11px}}

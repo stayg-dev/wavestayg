@@ -15,6 +15,7 @@ import { rooms } from "@/lib/rooms";
 import { facilities, sights, aboutParagraphs } from "@/lib/property";
 import { sitePhotos, roomPhotos, momentPhotos } from "@/lib/photos";
 import { PhotoGallery } from "./photo-gallery";
+import { MonthlyStayPopup } from "./monthly-stay-popup";
 
 const heroPhotos = sitePhotos.hero;
 const heroTitles = [["파도가 머무는", "조용한 시간"], ["바다를 구경하는", "편안한 휴식"], ["건축으로 담아낸", "바다의 결"]];
@@ -292,6 +293,7 @@ export function Home() {
         </section>
       </main>
       <Footer />
+      <MonthlyStayPopup />
     </>
   );
 }

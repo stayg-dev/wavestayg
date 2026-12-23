@@ -9,9 +9,12 @@ import { pageBanners, sitePhotos, type SitePhoto } from "@/lib/photos";
 export function ReservationButton({ children, className, href = '/reservation/' }: { children: React.ReactNode; className?: string; href?: string }) {
   return <Link className={className} href={href}>{children}</Link>;
 }
+// 한달살기는 Next 페이지가 아니라 public/monthly 의 정적 페이지라서 일반 링크로 이동한다.
+export const monthlyStayHref = "/monthly/";
 export const navigation = [
   ["홈", "/"],
   ["객실", "/rooms/"],
+  ["한달살기", monthlyStayHref],
   ["부대시설", "/facilities/"],
   ["오시는 길", "/location/"],
   ["공지사항", "/notice/"],
@@ -35,16 +38,22 @@ export function Header({ home = false }: { home?: boolean }) {
         {open ? "닫기" : "메뉴"}
       </button>
       <nav id="navigation" className={open ? "open" : ""} aria-label="주 메뉴">
-        {navigation.map(([title, href]) => (
-          <Link
-            key={href}
-            href={href}
-            aria-current={path === href ? "page" : undefined}
-            onClick={() => setOpen(false)}
-          >
-            {title}
-          </Link>
-        ))}
+        {navigation.map(([title, href]) =>
+          href === monthlyStayHref ? (
+            <a key={href} href={href}>
+              {title}
+            </a>
+          ) : (
+            <Link
+              key={href}
+              href={href}
+              aria-current={path === href ? "page" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {title}
+            </Link>
+          ),
+        )}
       </nav>
       <ReservationButton className="header-book">
         예약&조회
@@ -71,11 +80,17 @@ export function Footer() {
         </div>
         <div>
           <h3>바로가기</h3>
-          {navigation.slice(1).map(([t, h]) => (
-            <Link key={h} href={h}>
-              {t === "문의사항" ? "문의하기" : t}
-            </Link>
-          ))}
+          {navigation.slice(1).map(([t, h]) =>
+            h === monthlyStayHref ? (
+              <a key={h} href={h}>
+                {t}
+              </a>
+            ) : (
+              <Link key={h} href={h}>
+                {t === "문의사항" ? "문의하기" : t}
+              </Link>
+            ),
+          )}
           <ReservationButton className="footer-reservation">예약 및 조회</ReservationButton>
         </div>
         <div>
