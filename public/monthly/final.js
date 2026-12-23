@@ -56,6 +56,7 @@ function bindFinalPage(){
     seasonPlans.innerHTML=rateRows(season,plan,arrival);
     const diff=priceDifference(season,plan,arrival);
     $('#discount').innerHTML=savingMarkup(diff);
+    $('.viewRates').style.display=season===2?'none':'';
     $('.seasonMatrix').innerHTML=matrixMarkup(season,plan,arrival);
     const basis=$('.compareBreakdown');
     const start=diff.start.replaceAll('-','.')+(diff.example?' 입실 예시':' 입실');
@@ -63,7 +64,7 @@ function bindFinalPage(){
     basis.hidden=!!(diff.missing||diff.mixed);
     basis.innerHTML=basis.hidden?'':`<div><span>일반 예약</span><span>${daily(diff.normal,n)} / 박</span><b>${money(diff.normal)}</b></div>
       <div class="difference">${diff.delta>0?`<span>${diff.from?'최대 ':''}약 ${diff.percent}% 할인</span><b>${diff.from?"최대 ":""}${money(diff.delta)} 절약</b>`:benefitText(diff)}</div>`;
-    call.innerHTML=icon('cal')+n+(mixed?'박 요금 문의하기':'박 예약 문의하기');
+    call.innerHTML=icon('cal')+n+(mixed||season===2?'박 요금 문의하기':'박 예약 문의하기');
     event.innerHTML=icon('cal')+n+'박 예약 혜택 문의하기';
     stickyButton.innerHTML=icon('cal')+n+'박 예약 문의';
     $('#savedDate')?.remove();
