@@ -138,12 +138,14 @@ function journalActions(){
 function rateRows(season,plan,arrival){
   return nights.map((n,i)=>{
     const cross=arrival && stayQuote(arrival,i)?.mixed;
-    const label=cross?'시즌 교차, 별도 문의':amt(season,i)+' · '+per(season,i);
+    const label=cross?'시즌 교차, 별도 문의':season===2?'요금 별도 문의':amt(season,i)+' · '+per(season,i);
     return `<button type="button" data-plan="${i}" aria-pressed="${plan===i}" aria-label="${n}박 · ${label}">${n}박</button>`;
   }).join('');
 }
 
 function savingMarkup(c){
+  // 성수기(6~8월)는 금액과 절약 문구를 보여 주지 않고 문의로 안내한다.
+  if(c.s===2)return '<div class="stayPrice"><strong>성수기 요금 별도 문의</strong></div><div class="priceNote">6~8월은 일정에 따라 요금이 달라져요. 카카오톡으로 문의해 주세요.</div>';
   if(c.mixed)return '<div class="stayPrice"><strong>요금 별도 문의</strong></div><div class="priceNote">두 시즌에 걸친 일정입니다.</div>';
   let note='';
   if(c.missing)note='<div class="priceNote">일반 요금은 문의 시 안내해 드려요.</div>';
