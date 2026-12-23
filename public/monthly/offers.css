@@ -31,7 +31,7 @@
 .staySaving{gap:8px;flex-wrap:wrap;margin-top:10px;line-height:1.4;color:var(--accent);font-size:1.125rem;letter-spacing:-.035em}
 .staySaving strong{position:relative;isolation:isolate}
 .staySaving strong:after{content:"";position:absolute;z-index:-1;bottom:0;left:-1%;width:102%;height:.39em;background:#ffdf9b;transform:rotate(-1.4deg);border-radius:32% 16% 30% 10%}
-.staySaving span{font-size:1rem;line-height:1.25;white-space:nowrap}
+.staySaving span{font-size:1rem;line-height:1.45;white-space:normal}
 .priceNote{margin-top:9px;font-size:1rem;color:var(--accent)}
 #rates .confirm{height:58px;background:var(--accent);border-radius:100px;font-size:1.125rem}
 #rates .confirm:hover{background:var(--ink)}
