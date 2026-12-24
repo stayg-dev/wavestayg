@@ -20,7 +20,7 @@ check:'<path d="m4 13 5 5L20 6"/>',
 left:'<path d="m15 5-7 7 7 7"/>',right:'<path d="m9 5 7 7-7 7"/>',
 expand:'<path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/>'};
 function icon(k){return `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[k]}</svg>`}
-const logo=`<a class="brand" href="#top" aria-label="웨이브 스테이지 양양 처음으로"><img src="assets/wave-stay-g.webp" width="2048" height="1174" alt="WAVE STAY-G"></a>`;
+const logo=`<a class="brand" href="/" aria-label="웨이브 스테이지 양양 공식 홈페이지로"><img src="assets/wave-stay-g.webp" width="2048" height="1174" alt="WAVE STAY-G"></a>`;
 const siteLink=(suffix,label)=>`<a href="${official+suffix}" target="_blank" rel="noopener">${label}</a>`;
 const nav=F?`<a href="#rates">숙박 요금</a><a href="#gift">예약 선물</a><a href="#day">양양의 하루</a><a href="#room">객실</a><a href="#nearby">관광·맛집</a><a href="#book">예약 안내</a>`:`<a href="#top">한 달 살기</a>${B?'<a href="#rates">숙박 요금</a><a href="#room">객실 소개</a>':'<a href="#room">객실 소개</a><a href="#rates">숙박 요금</a>'}<a href="#guide">이용 안내</a><a href="#location">오시는 길</a>`;
 const head=`<header>${logo}<nav id="nav">${nav}</nav><div class="tools"><button class="contact" data-ask>${icon('phone')}예약 문의</button><button aria-label="메뉴 열기" aria-controls="nav" aria-expanded="false" class="menu">${icon('menu')}</button></div></header>`;
