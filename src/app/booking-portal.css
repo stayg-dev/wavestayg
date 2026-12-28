@@ -219,6 +219,10 @@
   flex-wrap: wrap;
   margin: 12px 0;
 }
+.admin-list-toolbar .application-search {
+  flex: 0 1 320px;
+  margin-right: auto;
+}
 .admin-list-toolbar label {
   min-width: 180px;
 }
