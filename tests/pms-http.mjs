@@ -21,7 +21,7 @@ const applications = Array.from({ length: 55 }, (_, index) => ({
   check_in: `2026-11-${String(1 + index % 27).padStart(2, '0')}`,
   check_out: `2026-11-${String(2 + index % 27).padStart(2, '0')}`,
   room_type_name: 'DDM', room_count: 1, guest_name: `정렬 테스트 ${index}`,
-  phone: '', guest_count: 2, quoted_amount: 25000, report_ids: [],
+  phone: index === 0 ? '010-1234-5678' : '', guest_count: 2, quoted_amount: 25000, report_ids: [],
 }));
 const roomTypeId = randomUUID();
 const paymentOrder = randomUUID(), applicationId = randomUUID(), statusToken = 's'.repeat(43), callbackToken = 'c'.repeat(43);
@@ -374,6 +374,18 @@ try {
         return reservations.locator('tbody tr td:nth-child(6)').evaluateAll(cells => cells.map(cell => cell.firstChild.textContent.trim()));
       }
       await visibleStayDates();
+      const search = page.getByRole('searchbox', { name: '이름 / 전화번호' });
+      await search.fill('테스트 0');
+      assert.deepEqual(await visibleStayDates(), [applications[0].check_in]);
+      await search.fill('1234 5678');
+      assert.deepEqual(await visibleStayDates(), [applications[0].check_in]);
+      await search.fill('9999');
+      await reservations.getByText('표시할 예약 신청이 없습니다.').waitFor();
+      await search.fill('정렬');
+      await page.getByRole('button', { name: '다음', exact: true }).click();
+      assert.equal((await visibleStayDates()).length, 5);
+      await search.clear();
+      assert.equal((await visibleStayDates()).length, 50);
       assert.equal(await sortedHeader.getAttribute('aria-sort'), 'none');
       await sortButton.click();
       const firstDates = await visibleStayDates();

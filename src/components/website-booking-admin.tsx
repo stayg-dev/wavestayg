@@ -21,6 +21,7 @@ import { AdminOwnerBooking } from "./admin-owner-booking";
 export function WebsiteBookingAdmin() {
   const router = useRouter();
   const [tab, setTab] = useState("applications"),
+    [search, setSearch] = useState(""),
     [kind, setKind] = useState("all"),
     [page, setPage] = useState(1),
     [revision, setRevision] = useState(0);
@@ -38,11 +39,28 @@ export function WebsiteBookingAdmin() {
   const [stayOrder, setStayOrder] = useState<"" | "asc" | "desc">("");
   const [roomTypes, setRoomTypes] = useState<Inventory[]>([]);
   const [roster, setRoster] = useState("");
+  const filtering = tab === "applications" && (kind !== "all" || !!search.trim());
+  const requestPage = filtering ? 1 : page;
   useEffect(() => {
     let disposed = false;
-    bookingRequest<PageResult<Owner> | PageResult<Application>>(
-      `admin/${tab}?page=${page}${tab === "applications" && stayOrder ? `&stay_order=${stayOrder}` : ""}`,
-    )
+    async function loadList() {
+      if (tab === "owners")
+        return bookingRequest<PageResult<Owner>>(`admin/owners?page=${requestPage}`);
+      const loadPage = (n: number) =>
+        bookingRequest<PageResult<Application>>(
+          `admin/applications?page=${n}${stayOrder ? `&stay_order=${stayOrder}` : ""}`,
+        );
+      const result = await loadPage(requestPage);
+      // PMS pages are fixed at 50. Keep one ordered snapshot while filtering.
+      if (filtering) {
+        for (let n = 2; !disposed && n <= Math.ceil(result.total / 50); n++) {
+          const next = await loadPage(n);
+          result.items.push(...next.items);
+        }
+      }
+      return result;
+    }
+    loadList()
       .then((data) => {
         if (disposed) return;
         setLoading(false);
@@ -59,7 +77,7 @@ export function WebsiteBookingAdmin() {
     return () => {
       disposed = true;
     };
-  }, [tab, page, revision, stayOrder]);
+  }, [tab, requestPage, filtering, revision, stayOrder]);
   useEffect(() => {
     const today = new Date(Date.now() + 9 * 3600_000)
       .toISOString()
@@ -145,12 +163,32 @@ export function WebsiteBookingAdmin() {
     setRevision((n) => n + 1);
   }
   function changePage(next: number) {
-    setLoading(true);
+    if (!filtering) setLoading(true);
     setPage(next);
   }
-  const visibleApplications =
-    applications?.items.filter((row) => kind === "all" || row.kind === kind) ??
-    [];
+  function updateFilters(nextKind: string, nextSearch: string) {
+    const active = nextKind !== "all" || !!nextSearch.trim();
+    if (active !== filtering || (!active && page !== 1)) setLoading(true);
+    setKind(nextKind);
+    setSearch(nextSearch);
+    setPage(1);
+  }
+  const term = search.trim().toLowerCase();
+  const digits = term.replace(/[\s()+-]/g, "");
+  const matches = (applications?.items ?? []).filter((row) => {
+    if (kind !== "all" && row.kind !== kind) return false;
+    if (!term) return true;
+    if ([row.guest_name, row.booker_name, row.owner_name].some(
+      (name) => name?.toLowerCase().includes(term),
+    )) return true;
+    return /^\d+$/.test(digits) && [row.phone, row.booker_phone].some(
+      (phone) => phone?.replace(/\D/g, "").includes(digits),
+    );
+  });
+  const applicationTotal = filtering ? matches.length : applications?.total ?? 0;
+  const visibleApplications = filtering
+    ? matches.slice((page - 1) * 50, page * 50)
+    : matches;
   const importRows = roster
     .trim()
     .split(/\r?\n/)
@@ -456,15 +494,23 @@ export function WebsiteBookingAdmin() {
           <div className="admin-list-toolbar">
             <label>
               신청 유형
-              <select value={kind} onChange={(e) => setKind(e.target.value)}>
+              <select value={kind} onChange={(e) => updateFilters(e.target.value, search)}>
                 <option value="all">전체</option>
                 <option value="owner">수분양자</option>
                 <option value="general">일반</option>
               </select>
             </label>
-            <p className="admin-muted">
-              전체 {applications?.total ?? 0}건 · 현재 페이지 최대 50건 내
-              유형별 조회
+            <label className="application-search">
+              이름 / 전화번호
+              <input
+                type="search"
+                placeholder="이름 또는 전화번호 입력"
+                value={search}
+                onChange={(e) => updateFilters(kind, e.target.value)}
+              />
+            </label>
+            <p className="admin-muted" aria-live="polite">
+              {loading ? "조회 중…" : `${filtering ? "검색 결과" : "전체"} ${applicationTotal}건`}
             </p>
           </div>
           <div className="portal-table admin-reservations">
@@ -500,7 +546,7 @@ export function WebsiteBookingAdmin() {
               </thead>
               <tbody>
                 {!loading &&
-                  visibleApplications.map((row) => (
+                  !error && visibleApplications.map((row) => (
                     <tr key={row.id} onClick={() => setSelected(row)}>
                       <td>
                         <span className={`booking-status ${row.status}`}>
@@ -580,7 +626,7 @@ export function WebsiteBookingAdmin() {
           </div>
           <Pagination
             page={page}
-            total={applications?.total ?? 0}
+            total={applicationTotal}
             onPage={changePage}
           />
         </>
