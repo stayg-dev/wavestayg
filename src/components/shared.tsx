@@ -94,7 +94,7 @@ export function Footer() {
           <ReservationButton className="footer-reservation">예약 및 조회</ReservationButton>
         </div>
         <div>
-          <h3>주소</h3>
+          <h3>숙소 주소</h3>
           <a href="https://naver.me/FhUgubIv" target="_blank" rel="noreferrer">
             강원 양양군 현남면 동산큰길 17-5
           </a>
@@ -105,6 +105,8 @@ export function Footer() {
         <p>대표자 : 이시형</p>
         <p>사업자등록번호 : 268-88-03334</p>
         <p>통신판매업 신고번호 : 제 2025-서울금천-0418 호</p>
+        <p>법인 소재지 : 서울특별시 금천구 가산동 319-8 에이스한솔타워 11층 1107호</p>
+        <p>운영사 대표번호 : <a href="tel:050714657060">0507-1465-7060</a></p>
       </div>
       <div className="copyright">© 2026 Wave STAYG. All rights reserved</div>
     </footer>
